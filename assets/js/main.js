@@ -149,7 +149,7 @@ const openWork = (w) => {
   cat.className = 'work__cat'; // 칸 · 카드용 꾸밈 클래스는 빼고 팝업 기본 모양으로
   top.append(cat);
   const badge = w.querySelector('.tile__badge'); // 프로젝트 칸만
-  if (badge) top.append(Object.assign(badge.cloneNode(true), { className: 'modal__badge' }));
+  if (badge) { const b = badge.cloneNode(true); b.classList.replace('tile__badge', 'modal__badge'); top.append(b); } // Astryx 배지 모양(class)은 유지
   detail.querySelector('.modal__info, .modal__body').prepend(top, title); // 프로젝트 = 위쪽 요약 칸, 기획서 = 본문
   modalContent.replaceChildren(detail);
   projNav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.id === w.id));
