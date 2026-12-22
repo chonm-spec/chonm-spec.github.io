@@ -1,7 +1,13 @@
 /* 폰트: Freesentation 3종만 사용 (Light 300 / SemiBold 600 / ExtraBold 800) */
-@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-3Light.woff2") format("woff2"); font-weight: 300; font-display: block; }
-@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-6SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
-@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-8ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-3Light.woff2?v=3") format("woff2"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-6SemiBold.woff2?v=3") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Freesentation"; src: url("../fonts/Freesentation-8ExtraBold.woff2?v=3") format("woff2"); font-weight: 800; font-display: block; }
+
+/* 표지 전용: Pretendard (OFL), 글자 425종만 남긴 파일. 표지 글을 바꿀 때 빠진 글자가 없는지 확인 */
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-Black.woff2") format("woff2"); font-weight: 900; font-display: block; }
 
 /* 색 · 모서리는 Astryx 테마(astryx/portfolio.mjs)에서 관리. 쉼표 뒤 값 = 테마를 못 읽는 옛 브라우저용 */
 :root {
@@ -83,91 +89,69 @@ body {
 /* 버튼 모양은 Astryx Button (index.html의 data-ax). 여기는 아이콘 크기만 */
 .btn svg { width: 18px; height: 18px; flex: none; }
 
-/* ---------- 표지 ---------- */
+/* ---------- 표지: 왼쪽 메시지 / 오른쪽 의도 ↔ 경험 그림 한 쌍 ---------- */
 .hero {
+  --bg: #0e0e11; --ink: #f4f3f0; --muted: #a3a29e;
   position: relative;
-  isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  place-items: center;
-  padding: clamp(104px, 15vh, 120px) 16px 128px; /* 위: 1280×720처럼 낮은 화면에서도 한 화면에 들어가게. 아래: 스크롤 안내 자리 */
-  overflow: hidden;
-  text-align: center;
-}
-.hero__slides,
-.hero__overlay { position: absolute; inset: 0; z-index: -1; }
-.hero__slide {
-  position: absolute;
-  inset: 0;
-  background: center / contain no-repeat; /* 자르지 않고 이미지 전체 표시, 남는 공간은 검정(body 배경) */
-  opacity: 0;
-  animation: cover-fade 24s linear infinite, cover-zoom 24s linear infinite;
-  animation-delay: calc(var(--i) * 4s);
-}
-/* 장당 4초 간격 × 6장 = 24초 주기. 이미지 1장 기준:
-   0~1초 페이드인 → 1~4초 노출 → 4초에 다음 이미지 등장과 함께 1초 페이드아웃.
-   줌은 0초부터 5초까지 멈춤 없이 하나의 감속 곡선으로 100% → 107.5%, 4초에 95%(약 107.1%) 통과.
-   이미지 수가 바뀌면 24s(= 장수 × 4s)와 아래 %(1초 = 100/주기초 %)를 다시 계산 */
-@keyframes cover-fade {
-  0%      { opacity: 0; }
-  4.167%  { opacity: 1; } /* 1초 */
-  16.667% { opacity: 1; } /* 4초 */
-  20.833% { opacity: 0; } /* 5초 */
-  100%    { opacity: 0; }
-}
-@keyframes cover-zoom {
-  0%            { transform: scale(1); animation-timing-function: cubic-bezier(.4, .55, .65, 1); }
-  20.833%, 100% { transform: scale(1.075); } /* 5초 */
-}
-/* 비네팅: 가운데 45%를 반지름 50%까지 유지 → 바깥으로 갈수록 진해져 화면 가장자리는 완전한 검정.
-   이미지 전체 표시(contain)로 생기는 검정 여백과 이미지 사이 경계를 가림 */
-.hero__overlay {
-  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(0, 0, 0, .45) 50%, rgba(0, 0, 0, .7) 85%, #000 100%);
-}
-
-.hero__content {
-  width: 100%;
-  max-width: 960px;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-content: center;
   align-items: center;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, .45); /* 옅은 오버레이 위 가독성 */
+  gap: clamp(40px, 5vw, 96px);
+  padding: 106px max(var(--gutter), calc((100% - 1400px) / 2)) 112px; /* 위: 고정 메뉴 자리, 아래: 스크롤 안내 자리 */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Freesentation", sans-serif;
+  font-weight: 400;
 }
-.hero__title { margin: 0; font-weight: 300; letter-spacing: -.02em; }
-.hero__tagline { display: block; font-size: clamp(22px, 4.4vw, 44px); line-height: 1.3; }
-.hero__name { display: block; margin-top: 4px; font-size: clamp(52px, 12vw, 112px); font-weight: 800; line-height: 1.1; }
-.hero__lead {
-  margin: 28px 0 0;
-  max-width: 40em;
-  font-size: clamp(16px, 1.6vw, 20px);
-  line-height: 1.7;
-  color: var(--gray-300);
+/* 크기는 --h 하나로 정함: 설명 = --h, 첫 줄 = 3.164배, 둘째 줄 = 6.987배
+   이 비율이면 첫 줄 · 둘째 줄 · 설명 둘째 문장의 폭이 모두 같음 (30.12 × --h) */
+.hero__text { container-type: inline-size; min-width: 0; }
+.hero__text > * { --h: max(16px, 2.614cqi); }
+.hero__title { margin: 0; }
+.hero__title > * { display: block; white-space: nowrap; }
+.hero__title span { font-size: calc(var(--h) * 3.164); font-weight: 700; line-height: 1.3; letter-spacing: -.03em; }
+.hero__title strong { margin: .04em 0 0 -.011em; font-size: calc(var(--h) * 6.987); font-weight: 900; line-height: 1.1; letter-spacing: -.05em; color: var(--accent); }
+.hero__lead { margin: 28px 0 0; font-size: var(--h); line-height: 1.7; color: var(--muted); }
+.hero__who { display: flex; align-items: baseline; gap: 16px; margin: 36px 0 0; font-size: 17px; }
+.hero__who b { font-weight: 700; }
+.hero__who span { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__who a { color: var(--muted); transition: color .2s; }
+.hero__who a:hover { color: var(--ink); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.hero__btn { display: inline-flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 4px; background: var(--white); color: var(--black); font-size: 17px; font-weight: 700; transition: background-color .2s, transform .1s; }
+.hero__btn:hover { background: var(--gray-100); }
+.hero__btn:active { transform: scale(.98); }
+.hero__btn--line { background: var(--black); color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
+.hero__btn--line:hover { background: #1c1c20; }
+/* 같은 크기의 그림 두 장. 높이는 왼쪽 글 묶음과 같음 */
+.hero__pair { align-self: stretch; display: grid; grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.hero__pair figure { grid-row: span 2; display: grid; grid-template-rows: subgrid; min-width: 0; margin: 0; } /* 설명 줄 수가 달라도 그림 높이는 같게 */
+.hero__fr { position: relative; min-height: 0; overflow: hidden; border-radius: 12px; }
+.hero__fr > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__plan { border: 1px dashed rgba(244, 243, 240, .28); } /* 기획서 그림처럼 점선 틀 */
+.hero__play img { object-fit: cover; filter: saturate(.78) brightness(.8); }
+.hero__plan .off path { fill: #3d3d45; } .hero__plan .off path:nth-child(2) { fill: #2b2b32; } .hero__plan .off path:nth-child(3) { fill: #212127; }
+.hero__plan .on path { fill: #d4484b; } .hero__plan .on path:nth-child(2) { fill: #a53639; } .hero__plan .on path:nth-child(3) { fill: #79272a; }
+.hero__plan .man { fill: var(--ink); stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; }
+.hero__plan .down { fill: none; stroke: var(--ink); stroke-width: 3; }
+.hero__pair figcaption { text-wrap: balance; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.hero__pair b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+@media (max-width: 1023px) { /* 글 위, 그림 아래 */
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 48px; padding-top: 122px; padding-bottom: 128px; }
+  .hero__text > * { --h: max(16px, 2.36cqi); }
+  .hero__pair { max-width: 500px; }
+  .hero__fr { aspect-ratio: 5 / 6; }
 }
-
-.hero__tags {
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.hero__actions {
-  margin-top: 36px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-/* 519px 이하: 표지 · 연락처 버튼 3개를 같은 폭으로 세로로 쌓기 (글자 길이대로면 폭이 들쭉날쭉) */
-@media (max-width: 519px) {
-  .hero__actions,
-  .contact__actions { flex-direction: column; align-items: center; }
-  .hero__actions .btn,
-  .contact__actions .btn { width: min(280px, 100%); }
+@media (max-width: 767px) {
+  .hero { gap: 40px; padding-top: 104px; }
+  .hero__text > * { --h: 2.6cqi; } /* 제목만. 설명은 아래에서 16px 이상 */
+  .hero__lead { margin-top: 20px; font-size: clamp(16px, 4.4vw, 17px); } /* 360에서도 첫 문장 한 줄 */
+  .hero__who { margin-top: 28px; font-size: 16px; }
+  .hero__pair { column-gap: 12px; }
+  .hero__btn { flex: 1 1 auto; justify-content: center; height: 52px; padding: 0 16px; font-size: 16px; } /* 두 버튼이 한 줄을 나눠 채움 */
 }
 
 /* 스크롤 안내: 마우스 모양 안의 점이 위아래로 오르내림 */
@@ -727,8 +711,9 @@ body:has(.modal[open]) { overflow: hidden; }
 .contact { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 0 var(--gutter); text-align: center; }
 .contact__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 132px 0 64px; }
 .contact__title { margin: 0; font-weight: 300; letter-spacing: -.02em; }
-.contact__tagline { display: block; font-size: clamp(20px, 3vw, 32px); line-height: 1.3; }
-.contact__name { display: block; margin-top: 8px; font-size: clamp(44px, 8vw, 88px); line-height: 1.15; }
+.contact__tagline { display: block; font-size: clamp(20px, 3vw, 32px); line-height: 1.3; color: #a3a3a3; } /* 표지에 있던 말은 회색, 뒷장에서 더한 말(기획 · 유저)은 흰색 */
+.contact__tagline b { font-weight: 600; color: var(--white); }
+.contact__name { display: block; margin-top: 8px; font-size: min(63.5px, 10.4vw); line-height: 1.15; } /* 아래 연락처 칸 폭(520px)과 같게, 휴대폰에서도 한 줄 */
 .contact__name strong { font-weight: 800; }
 .contact__list { display: grid; gap: 12px; width: min(520px, 100%); margin: 48px 0 0; padding: 0; list-style: none; }
 .contact__item { display: flex; align-items: center; gap: 16px; padding: 18px 20px 18px 24px; text-align: left; }
@@ -737,13 +722,14 @@ body:has(.modal[open]) { overflow: hidden; }
 .contact__copy { flex: none; }
 @media (max-width: 399px) { .contact__item { gap: 10px; padding-left: 18px; } } /* 360px에서 메일 주소가 중간에 줄바꿈되지 않게 */
 .contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+/* 519px 이하: 연락처 버튼을 같은 폭으로 세로로 쌓기 (글자 길이대로면 폭이 들쭉날쭉) */
+@media (max-width: 519px) { .contact__actions { flex-direction: column; align-items: center; } .contact__actions .btn { width: min(280px, 100%); } }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px 0 32px; font-size: 13px; color: var(--gray-500); border-top: 1px solid var(--line); }
 .footer a:hover { color: var(--white); }
 
-/* 동작 줄이기 설정 시: 줌 없이 페이드만, 스크롤 안내 점 정지 */
+/* 동작 줄이기 설정 시: 스크롤 안내 점 정지 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__slide { transform: none !important; }
   .scroll-hint__mouse::before { animation: none; }
   .tile__in > img, .doc-card__stack img, .modal__play-icon, .modal__nav button, .modal__nav img, .photos__btn img, .gal__nav, .gal__thumbs img { transition: none; }
 }
