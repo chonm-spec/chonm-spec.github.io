@@ -111,20 +111,33 @@ body {
 /* 작업 카드: PC 3 × 3, 태블릿 · 휴대폰 3 × 2, 모두 16:9라 그림이 잘리지 않음. 시선이 제목으로 가게 어둡게(--b = 밝기, 밝은 그림일수록 낮게) */
 .hero__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) 2.4%; min-width: 0; }
 .hero__card {
-  width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px;
-  outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px;
-  filter: saturate(.8) brightness(var(--b));
+  padding: 0; border: 0; background: none; cursor: pointer;
+  aspect-ratio: 16 / 9; border-radius: 16px;
   transform: rotate(var(--r));
+  animation: card-float var(--t) ease-in-out var(--d) infinite alternate;
 }
-.hero__card:nth-child(1) { --r: -4deg; }
-.hero__card:nth-child(2) { --r: 3deg; }
-.hero__card:nth-child(3) { --r: -2.5deg; }
-.hero__card:nth-child(4) { --r: 3.5deg; }
-.hero__card:nth-child(5) { --r: -3deg; }
-.hero__card:nth-child(6) { --r: 4.5deg; }
-.hero__card:nth-child(7) { --r: -3.5deg; }
-.hero__card:nth-child(8) { --r: 2.5deg; }
-.hero__card:nth-child(9) { --r: -3deg; }
+.hero__card img {
+  display: block; width: 100%; height: 100%; border-radius: inherit;
+  outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px;
+  filter: saturate(.8) brightness(var(--b)); transition: filter .3s;
+}
+/* 커서를 올리면 원래 밝기. 커서 밑에서 카드가 빠져나가 깜빡이지 않게 그동안 멈춤. 휴대폰은 누른 뒤 밝게 남지 않게 제외 */
+@media (hover: hover) {
+  .hero__card:hover { animation-play-state: paused; }
+  .hero__card:hover img { filter: saturate(1) brightness(1); }
+}
+/* 카드가 제자리에서 위아래로 조금씩 흔들림. --y = 폭(카드 높이의 %, 음수면 반대 방향), --t = 한 번 움직이는 시간, --d = 시작 위치.
+   세 값이 카드마다 달라 같은 방향으로 함께 움직이지 않음 */
+@keyframes card-float { from { translate: 0 var(--y); } to { translate: 0 calc(var(--y) * -1); } }
+.hero__card:nth-child(1) { --r: -4deg; --y: 2.5%; --t: 3.5s; --d: -0.6s; }
+.hero__card:nth-child(2) { --r: 3deg; --y: -3%; --t: 4.2s; --d: -2.9s; }
+.hero__card:nth-child(3) { --r: -2.5deg; --y: 2.2%; --t: 3.8s; --d: -1.8s; }
+.hero__card:nth-child(4) { --r: 3.5deg; --y: -2.5%; --t: 4.5s; --d: -1.1s; }
+.hero__card:nth-child(5) { --r: -3deg; --y: 3%; --t: 3.3s; --d: -2.4s; }
+.hero__card:nth-child(6) { --r: 4.5deg; --y: -2.2%; --t: 3.9s; --d: -3.5s; }
+.hero__card:nth-child(7) { --r: -3.5deg; --y: 2.8%; --t: 4.7s; --d: -3.9s; }
+.hero__card:nth-child(8) { --r: 2.5deg; --y: -2.5%; --t: 3.6s; --d: -0.3s; }
+.hero__card:nth-child(9) { --r: -3deg; --y: 3%; --t: 4.4s; --d: -1.7s; }
 
 /* 크기는 --h 하나로 정함: 설명 = --h, 첫 줄 = 3.164배, 둘째 줄 = 6.987배
    이 비율이면 첫 줄 · 둘째 줄 · 설명 둘째 문장의 폭이 모두 같음 (30.12 × --h) */
@@ -738,9 +751,9 @@ body:has(.modal[open]) { overflow: hidden; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px 0 32px; font-size: 13px; color: var(--gray-500); border-top: 1px solid var(--line); }
 .footer a:hover { color: var(--white); }
 
-/* 동작 줄이기 설정 시: 부드러운 이동 · 스크롤 안내 점 정지 */
+/* 동작 줄이기 설정 시: 부드러운 이동 · 표지 카드 흔들림 · 스크롤 안내 점 정지 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-hint__mouse::before { animation: none; }
+  .hero__card, .scroll-hint__mouse::before { animation: none; }
   .tile__in > img, .doc-card__stack img, .modal__play-icon, .modal__nav button, .modal__nav img, .photos__btn img, .gal__nav, .gal__thumbs img { transition: none; }
 }

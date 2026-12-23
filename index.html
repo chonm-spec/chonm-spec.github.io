@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/Freesentation-8ExtraBold.woff2?v=5" as="font" type="font/woff2" crossorigin>
   <!-- ?v= : CSS·JS를 고칠 때마다 숫자를 1씩 올릴 것 (방문자 브라우저에 저장된 옛 파일 대신 새 파일을 받게 함) -->
   <link rel="stylesheet" href="assets/css/astryx.css?v=1"><!-- 자동 생성: npm run build (색 · 글꼴은 astryx/portfolio.mjs) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=71">
+  <link rel="stylesheet" href="assets/css/style.css?v=75">
   <script src="assets/js/main.js?v=31" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
   </header>
 
   <main>
-    <!-- 소개 표지: 왼쪽 = 메시지 · 설명 · 이름과 연락처 · 다운로드 2개, 오른쪽 = 기울어진 작업 카드(고정, PC 9장 · 휴대폰 6장),
+    <!-- 소개 표지: 왼쪽 = 메시지 · 설명 · 이름과 연락처 · 다운로드 2개, 오른쪽 = 기울어진 작업 카드(위아래로 조금씩 흔들림, 커서를 올리면 밝아짐, 누르면 data-work 칸의 상세 팝업, PC 9장 · 휴대폰 6장),
          아래 Scroll 안내 → 이력서. 카드 그림 = assets/cover/card-*.jpg (640×360, 원본 전체), 어둡기 = 카드마다 --b, 휴대폰에서 숨길 카드 = hero__card--pc -->
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero__text">
@@ -56,15 +56,15 @@
       </div>
 
       <div class="hero__cards" role="group" aria-label="작업 미리보기">
-        <img class="hero__card" src="assets/cover/card-tavuti.jpg" alt="타부티" width="640" height="360" style="--b:.6">
-        <img class="hero__card" src="assets/cover/card-pep.jpg" alt="펩 히어로즈" width="640" height="360" style="--b:.5">
-        <img class="hero__card" src="assets/cover/card-club.jpg" alt="클럽 파이터즈" width="640" height="360" style="--b:.5">
-        <img class="hero__card" src="assets/cover/card-genie.jpg" alt="지니버거" width="640" height="360" style="--b:.46">
-        <img class="hero__card hero__card--pc" src="assets/cover/card-chicken.jpg" alt="누가 닭다리 다 먹었어!" width="640" height="360" loading="lazy" style="--b:.42">
-        <img class="hero__card" src="assets/cover/card-event.jpg" alt="괴도의 크리스마스 이벤트 기획서, 스토리 컷신" width="640" height="360" style="--b:.42">
-        <img class="hero__card hero__card--pc" src="assets/cover/card-qte.jpg" alt="QTE 스킬 강화 시스템 기획서, 인게임 적용 예시" width="640" height="360" loading="lazy" style="--b:.32">
-        <img class="hero__card hero__card--pc" src="assets/cover/card-weapon.jpg" alt="호라이즌 신규 근접 무기 제안서, 무게감과 타격감의 구분" width="640" height="360" loading="lazy" style="--b:.36">
-        <img class="hero__card" src="assets/cover/card-excel.jpg" alt="AI 활용 보고서, 엑셀 자동화 툴 제작" width="640" height="360" style="--b:.37">
+        <button class="hero__card" type="button" data-work="work-tavuti" aria-haspopup="dialog" style="--b:.6"><img src="assets/cover/card-tavuti.jpg" alt="타부티" width="640" height="360"></button>
+        <button class="hero__card" type="button" data-work="work-pep" aria-haspopup="dialog" style="--b:.5"><img src="assets/cover/card-pep.jpg" alt="펩 히어로즈" width="640" height="360"></button>
+        <button class="hero__card" type="button" data-work="work-club" aria-haspopup="dialog" style="--b:.5"><img src="assets/cover/card-club.jpg" alt="클럽 파이터즈" width="640" height="360"></button>
+        <button class="hero__card" type="button" data-work="work-genie" aria-haspopup="dialog" style="--b:.46"><img src="assets/cover/card-genie.jpg" alt="지니버거" width="640" height="360"></button>
+        <button class="hero__card hero__card--pc" type="button" data-work="work-chicken" aria-haspopup="dialog" style="--b:.42"><img src="assets/cover/card-chicken.jpg" alt="누가 닭다리 다 먹었어!" width="640" height="360" loading="lazy"></button>
+        <button class="hero__card" type="button" data-work="work-event" aria-haspopup="dialog" style="--b:.42"><img src="assets/cover/card-event.jpg" alt="괴도의 크리스마스 이벤트 기획서, 스토리 컷신" width="640" height="360"></button>
+        <button class="hero__card hero__card--pc" type="button" data-work="work-qte" aria-haspopup="dialog" style="--b:.32"><img src="assets/cover/card-qte.jpg" alt="QTE 스킬 강화 시스템 기획서, 인게임 적용 예시" width="640" height="360" loading="lazy"></button>
+        <button class="hero__card hero__card--pc" type="button" data-work="work-weapon" aria-haspopup="dialog" style="--b:.36"><img src="assets/cover/card-weapon.jpg" alt="호라이즌 신규 근접 무기 제안서, 무게감과 타격감의 구분" width="640" height="360" loading="lazy"></button>
+        <button class="hero__card" type="button" data-work="work-ai" aria-haspopup="dialog" style="--b:.37"><img src="assets/cover/card-excel.jpg" alt="AI 활용 보고서, 엑셀 자동화 툴 제작" width="640" height="360"></button>
       </div>
 
       <a class="scroll-hint" href="#resume" aria-label="이력서로 이동">
@@ -615,7 +615,7 @@
         <h2 class="sec-head__title" id="portfolio-title">포트폴리오</h2>
       </div>
       <div class="docs">
-        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none">
+        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none" id="work-event">
           <div class="doc-card__stack" aria-hidden="true"><img src="assets/docs/02/t03.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/docs/02/t02.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/works/d-event.jpg" alt="" width="800" height="450" loading="lazy"></div>
           <p class="work__cat doc-card__cat">콘텐츠</p>
           <h3 class="work__title doc-card__title">아스트라에 오라티오<br>이벤트 기획서</h3>
@@ -643,7 +643,7 @@
             </div>
           </template>
         </article>
-        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none">
+        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none" id="work-qte">
           <div class="doc-card__stack" aria-hidden="true"><img src="assets/docs/03/t03.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/docs/03/t02.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/works/d-qte.jpg" alt="" width="800" height="450" loading="lazy"></div>
           <p class="work__cat doc-card__cat">시스템</p>
           <h3 class="work__title doc-card__title">턴제 장르 게임<br>QTE 스킬 강화 시스템 기획서</h3>
@@ -671,7 +671,7 @@
             </div>
           </template>
         </article>
-        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none">
+        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none" id="work-weapon">
           <div class="doc-card__stack" aria-hidden="true"><img src="assets/docs/04/t03.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/docs/04/t02.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/works/d-weapon.jpg" alt="" width="800" height="450" loading="lazy"></div>
           <p class="work__cat doc-card__cat">전투</p>
           <h3 class="work__title doc-card__title">호라이즌 스틸 프론티어스<br>신규 근접 무기 제안서</h3>
@@ -699,7 +699,7 @@
             </div>
           </template>
         </article>
-        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none">
+        <article class="work doc-card astryx-card x2kkz0m x153u1i6 xeuugli x7giv3 x1p8z4y0 x1de1mus xw28qpl x9f619 x1vii845 xojybgt xjmlhfd x1ihxwbr x1rqz8me x1omyuck x14rzhog xjej9fs x4poyjn x1u1kw4e x19rxvyz xlimi1b x1o1bq0k x1t5kaiv x1506i8g x3z1glp xd4m54m x1uknvjc xfkmyfw x1hyysxr x16nkayv x2iuq4j xzrbcu0 x4q77x8 xoeycjn xfarsq0 x1b3j5y1 x11dm7pc x62e3mr xq4anu0 xqswtue xpw4547 x1ifqpnq xcfde6v x1jxik6w x1x9b3rp x1os27km x18wmv1g x1fj5z48 x102ry9 xcwbja2 xpl7j7d x1q2p8vm x1jkigeo xrfh3k4 x1litavf x1y0btm7 x14i3s5s xs19ii7 x12frdag x1nex4ik xbv1mwh" data-ax="Card" data-variant="default" data-elevation="none" id="work-ai">
           <div class="doc-card__stack" aria-hidden="true"><img src="assets/docs/07/t03.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/docs/07/t02.jpg" alt="" width="480" height="270" loading="lazy"><img src="assets/works/d-ai.jpg" alt="" width="800" height="450" loading="lazy"></div>
           <p class="work__cat doc-card__cat">AI 활용</p>
           <h3 class="work__title doc-card__title">AI 활용 보고서</h3>
