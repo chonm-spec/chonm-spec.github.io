@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://chonm-spec.github.io/">
   <meta property="og:title" content="장광호 | Game Designer Portfolio">
   <meta property="og:description" content="의도와 경험이 일치하는지 검증하는 기획자 장광호의 게임 기획 포트폴리오">
-  <meta property="og:image" content="https://chonm-spec.github.io/assets/og.jpg?v=2">
+  <meta property="og:image" content="https://chonm-spec.github.io/assets/og.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ko_KR">
@@ -18,15 +18,14 @@
   <!-- 탭 아이콘 · 휴대폰 홈 화면 아이콘 (검정 바탕 + 포인트 블루 "장", Freesentation ExtraBold) -->
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="preload" href="assets/cover/tavuti-play.jpg" as="image"><!-- 표지 오른쪽 게임 화면 먼저 -->
   <link rel="preload" href="assets/fonts/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin><!-- 표지 제목 -->
   <link rel="preload" href="assets/fonts/Pretendard-Black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Freesentation-3Light.woff2?v=3" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Freesentation-6SemiBold.woff2?v=3" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Freesentation-8ExtraBold.woff2?v=3" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Freesentation-3Light.woff2?v=5" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Freesentation-6SemiBold.woff2?v=5" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Freesentation-8ExtraBold.woff2?v=5" as="font" type="font/woff2" crossorigin>
   <!-- ?v= : CSS·JS를 고칠 때마다 숫자를 1씩 올릴 것 (방문자 브라우저에 저장된 옛 파일 대신 새 파일을 받게 함) -->
   <link rel="stylesheet" href="assets/css/astryx.css?v=1"><!-- 자동 생성: npm run build (색 · 글꼴은 astryx/portfolio.mjs) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=64">
+  <link rel="stylesheet" href="assets/css/style.css?v=71">
   <script src="assets/js/main.js?v=31" defer></script>
 </head>
 <body>
@@ -42,8 +41,8 @@
   </header>
 
   <main>
-    <!-- 소개 표지: 왼쪽 = 메시지 · 설명 · 연락처 · 다운로드 2개, 오른쪽 = 의도(기획서 그림) ↔ 경험(게임 화면) 한 쌍, 아래 Scroll 안내 → 이력서.
-         의도 그림 = 타부티 레벨 디자인 기획서 5쪽 "하강 상태"를 표지 색으로 다시 그린 것, 경험 = 타부티 "3. 발판 퍼즐" 게임 화면 -->
+    <!-- 소개 표지: 왼쪽 = 메시지 · 설명 · 이름과 연락처 · 다운로드 2개, 오른쪽 = 기울어진 작업 카드(고정, PC 9장 · 휴대폰 6장),
+         아래 Scroll 안내 → 이력서. 카드 그림 = assets/cover/card-*.jpg (640×360, 원본 전체), 어둡기 = 카드마다 --b, 휴대폰에서 숨길 카드 = hero__card--pc -->
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero__text">
         <h1 class="hero__title" id="hero-title"><span>의도와 경험이 일치하는지</span> <strong>검증합니다.</strong></h1>
@@ -55,29 +54,17 @@
           <a class="hero__btn hero__btn--line" href="assets/download/장광호_포트폴리오.zip" download>포트폴리오 다운로드</a>
         </div>
       </div>
-      <div class="hero__pair">
-        <figure>
-          <div class="hero__fr hero__plan">
-            <svg viewBox="134 30 256 370" role="img" aria-label="기획서 그림: 캐릭터가 밟은 빨간 발판이 아래로 내려감">
-        <g class="off"><path d="M333,59 406,95 333,131 260,95z"/><path d="M260,95 333,131 333,155 260,119z"/><path d="M333,131 406,95 406,119 333,155z"/></g>
-        <g class="off"><path d="M424,113 496,149 424,185 351,149z"/><path d="M351,149 424,185 424,209 351,173z"/><path d="M424,185 496,149 496,173 424,209z"/></g>
-        <g class="off"><path d="M242,113 315,149 242,185 170,149z"/><path d="M170,149 242,185 242,209 170,173z"/><path d="M242,185 315,149 315,173 242,209z"/></g>
-        <g class="off"><path d="M514,167 586,203 514,239 442,203z"/><path d="M442,203 514,239 514,263 442,227z"/><path d="M514,239 586,203 586,227 514,263z"/></g>
-        <g class="off"><path d="M333,167 406,203 333,239 260,203z"/><path d="M260,203 333,239 333,263 260,227z"/><path d="M333,239 406,203 406,227 333,263z"/></g>
-        <g class="off"><path d="M152,167 224,203 152,239 80,203z"/><path d="M80,203 152,239 152,263 80,227z"/><path d="M152,239 224,203 224,227 152,263z"/></g>
-        <g class="off"><path d="M424,221 496,257 424,293 351,257z"/><path d="M351,257 424,293 424,317 351,281z"/><path d="M424,293 496,257 496,281 424,317z"/></g>
-        <g class="on"><path d="M242,273 315,309 242,345 170,309z"/><path d="M170,309 242,345 242,369 170,333z"/><path d="M242,345 315,309 315,333 242,369z"/></g>
-        <g class="off"><path d="M333,275 406,311 333,347 260,311z"/><path d="M260,311 333,347 333,371 260,335z"/><path d="M333,347 406,311 406,335 333,371z"/></g>
-        <path class="man" d="M234 223h16l8 36h-32z"/><circle class="man" cx="242" cy="212" r="14"/>
-        <path class="down" d="M216 189V235M210 227l6 8l6 -8M268 189V235M262 227l6 8l6 -8M222 267V307M216 299l6 8l6 -8M242 267V307M236 299l6 8l6 -8M262 267V307M256 299l6 8l6 -8"/>
-      </svg>
-          </div>
-          <figcaption><b>의도</b>밟으면 발판이 아래로 하강</figcaption>
-        </figure>
-        <figure>
-          <div class="hero__fr hero__play"><img src="assets/cover/tavuti-play.jpg" alt="게임 화면: 회색 돌 발판들 사이에서 밟은 발판이 빨갛게 빛나고, 그 오른쪽 자리는 비어 있음" width="554" height="800"></div>
-          <figcaption><b>경험</b>작동 여부 확인 및&nbsp;세부 조정</figcaption>
-        </figure>
+
+      <div class="hero__cards" role="group" aria-label="작업 미리보기">
+        <img class="hero__card" src="assets/cover/card-tavuti.jpg" alt="타부티" width="640" height="360" style="--b:.6">
+        <img class="hero__card" src="assets/cover/card-pep.jpg" alt="펩 히어로즈" width="640" height="360" style="--b:.5">
+        <img class="hero__card" src="assets/cover/card-club.jpg" alt="클럽 파이터즈" width="640" height="360" style="--b:.5">
+        <img class="hero__card" src="assets/cover/card-genie.jpg" alt="지니버거" width="640" height="360" style="--b:.46">
+        <img class="hero__card hero__card--pc" src="assets/cover/card-chicken.jpg" alt="누가 닭다리 다 먹었어!" width="640" height="360" loading="lazy" style="--b:.42">
+        <img class="hero__card" src="assets/cover/card-event.jpg" alt="괴도의 크리스마스 이벤트 기획서, 스토리 컷신" width="640" height="360" style="--b:.42">
+        <img class="hero__card hero__card--pc" src="assets/cover/card-qte.jpg" alt="QTE 스킬 강화 시스템 기획서, 인게임 적용 예시" width="640" height="360" loading="lazy" style="--b:.32">
+        <img class="hero__card hero__card--pc" src="assets/cover/card-weapon.jpg" alt="호라이즌 신규 근접 무기 제안서, 무게감과 타격감의 구분" width="640" height="360" loading="lazy" style="--b:.36">
+        <img class="hero__card" src="assets/cover/card-excel.jpg" alt="AI 활용 보고서, 엑셀 자동화 툴 제작" width="640" height="360" style="--b:.37">
       </div>
 
       <a class="scroll-hint" href="#resume" aria-label="이력서로 이동">
